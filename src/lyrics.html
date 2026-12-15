@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Şarkı sözleri</title>
+<style>
+  :root { color-scheme: dark; --size: 24px; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column; overflow: hidden; user-select: none;
+    background: radial-gradient(120% 70% at 0 0, #232227, #111113 70%);
+    color: #fff; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  }
+  header { display: flex; align-items: center; gap: 4px; padding: 12px 12px 8px 24px; }
+  #track { flex: 1; min-width: 0; }
+  #track div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #title { font-size: 14px; font-weight: 600; }
+  #artist { font-size: 12px; color: #ffffffa6; }
+  header button {
+    min-width: 32px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px;
+    background: none; color: #ffffffa6; font: 600 13px "Segoe UI", sans-serif; cursor: pointer;
+  }
+  header button:hover { background: #ffffff1a; color: #fff; }
+  header button[aria-pressed=true] { background: #fff; color: #111; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+
+  main {
+    flex: 1; overflow-y: auto; scrollbar-width: none; padding: 0 24px;
+    mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
+  }
+  .line {
+    display: block; width: 100%; padding: .32em 0; border: 0; background: none; text-align: left; cursor: pointer;
+    font: 700 var(--size)/1.28 "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    color: #ffffff73; transition: color .25s; overflow-wrap: anywhere;
+  }
+  .line:hover { color: #ffffffb3; }
+  .line.active { color: #ffffff99; }
+  .line.active .sung { color: #fff; }
+  .line span { transition: color .18s; }
+  /* Lets the first and the last line reach the middle */
+  .synced::before, .synced::after { content: ""; display: block; height: 42vh; }
+  .plain { padding: 6vh 0 12vh; white-space: pre-wrap; font-size: calc(var(--size) * .8); line-height: 1.6; color: #ffffffd9; user-select: text; }
+  .message { display: grid; place-content: center; justify-items: center; gap: 16px; height: 100%; color: #ffffffa6; font-size: 15px; text-align: center; }
+  .message button { padding: 8px 18px; border: 0; border-radius: 99px; background: #fff; color: #111; font: 600 14px "Segoe UI", sans-serif; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div id="track"><div id="title"></div><div id="artist"></div></div>
+  <button id="smaller" title="Yazıyı küçült" aria-label="Yazıyı küçült">A−</button>
+  <button id="bigger" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>
+  <button id="pin" title="Pencereyi hep üstte tut" aria-pressed="false">Üstte tut</button>
+</header>
+<main id="content" aria-live="off"></main>
+<script>
+  const $ = id => document.getElementById(id);
+  const content = $("content");
+  const send = message => window.ipc.postMessage(JSON.stringify(message));
+  const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? "" });
+
+  let lines = []; // { start, element, words: [{ start, element }] }
+  let active = -1;
+  let clock = { position: 0, at: 0, rate: 1, playing: false };
+  let timer = 0;
+  let userScrolledAt = -Infinity;
+
+  // Called by the app ------------------------------------------------------
+  window.setOptions = ({ font, pinned }) => {
+    document.documentElement.style.setProperty("--size", font + "px");
+    $("pin").setAttribute("aria-pressed", pinned);
+    centre("auto");
+  };
+
+  window.setTrack = ({ title, artist }) => {
+    $("title").textContent = title;
+    $("artist").textContent = artist;
+  };
+
+  window.setLyrics = state => {
+    lines = [];
+    active = -1;
+    userScrolledAt = -Infinity;
+    content.scrollTop = 0;
+    if (state.type === "synced") renderSynced(state.lines);
+    else if (state.type === "plain") content.replaceChildren(el("div", "plain", state.text));
+    else renderMessage(state.type);
+    tick();
+  };
+
+  window.setClock = next => {
+    clock = { ...next, at: performance.now() };
+    tick();
+  };
+
+  // Rendering --------------------------------------------------------------
+  function renderMessage(type) {
+    const texts = { idle: "Bir şarkı çal, sözleri burada görünsün", loading: "Sözler aranıyor…", none: "Bu şarkının sözleri yok", ad: "Reklam çalıyor", error: "Sözlere ulaşılamadı" };
+    const box = el("div", "message");
+    box.append(el("div", "", texts[type]));
+    if (type === "error") {
+      const retry = el("button", "", "Tekrar dene");
+      retry.onclick = () => send({ kind: "retry" });
+      box.append(retry);
+    }
+    content.replaceChildren(box);
+  }
+
+  function renderSynced(source) {
+    const host = el("div", "synced");
+    lines = source.map((line, i) => {
+      const element = el("button", "line");
+      element.onclick = () => send({ kind: "seek", seconds: line.startMs / 1000 });
+
+      // YouTube only gives line times. Word times are estimated from the word lengths.
+      const end = line.endMs > line.startMs ? line.endMs : source[i + 1]?.startMs ?? line.startMs + 3000;
+      const tokens = line.text.trim().split(/\s+/);
+      const perLetter = (end - line.startMs) / tokens.reduce((sum, t) => sum + t.length + 1, 0);
+      let start = line.startMs;
+      const words = tokens.map(token => {
+        const word = { start, element: el("span", "", token) };
+        start += (token.length + 1) * perLetter;
+        element.append(word.element, " ");
+        return word;
+      });
+      host.append(element);
+      return { start: line.startMs, element, words };
+    });
+    content.replaceChildren(host);
+  }
+
+  // Wakes up only when the next word starts instead of on every frame
+  function tick() {
+    clearTimeout(timer);
+    if (!lines.length) return;
+    const now = clock.position * 1000 + (clock.playing ? (performance.now() - clock.at) * clock.rate : 0);
+
+    const index = lines.findLastIndex(line => line.start <= now);
+    if (index !== active) {
+      lines[active]?.element.classList.remove("active");
+      lines[index]?.element.classList.add("active");
+      active = index;
+      centre("smooth");
+    }
+    const words = lines[index]?.words ?? [];
+    for (const word of words) word.element.classList.toggle("sung", word.start <= now);
+
+    const next = Math.min(words.find(word => word.start > now)?.start ?? Infinity, lines[index + 1]?.start ?? Infinity);
+    if (clock.playing && next < Infinity) timer = setTimeout(tick, (next - now) / clock.rate + 1);
+  }
+
+  function centre(behavior) {
+    const line = lines[active]?.element;
+    if (!line || performance.now() - userScrolledAt < 2500) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) behavior = "auto";
+    content.scrollTo({ top: line.offsetTop - content.offsetTop + line.offsetHeight / 2 - content.clientHeight / 2, behavior });
+  }
+
+  // Controls ---------------------------------------------------------------
+  for (const type of ["wheel", "touchmove"]) content.addEventListener(type, () => (userScrolledAt = performance.now()), { passive: true });
+  window.addEventListener("resize", () => centre("auto"));
+  $("smaller").onclick = () => send({ kind: "font", step: -2 });
+  $("bigger").onclick = () => send({ kind: "font", step: 2 });
+  $("pin").onclick = () => send({ kind: "pin" });
+  send({ kind: "ready" });
+</script>
+</body>
+</html>
