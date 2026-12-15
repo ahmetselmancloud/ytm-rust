@@ -1,28 +1,32 @@
-# ytm-rust — Proje Kuralları
+# ytm-rust: project rules
 
-**Amaç:** Selman'ın günlük kullandığı, kasmayan YouTube Music Windows uygulaması. Electron tabanlı YouTube Music Desktop App'in yerine yazıldı.
-**Yığın:** Rust, `tao` (pencere), `wry` (WebView2), `ureq` (söz istekleri). Dosya yapısı ve özellikler: `README.md`.
+**Purpose:** The YouTube Music app for Windows that Selman uses every day. It must not stutter. Replaces the Electron-based YouTube Music Desktop App.
+**Stack:** Rust, `tao` (windows), `wry` (WebView2), `ureq` (lyrics requests). Features and file structure: `README.md`.
 
-## Komutlar
-- Test: `cargo test` (YouTube'a gerçek istek: `cargo test -- --ignored`)
-- Kurulum / güncelleme: uygulama kapalıyken `install.ps1`
-- Canlı inceleme: `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9334` ile başlat. Gerçek oturuma dokunmamak için `LOCALAPPDATA` değişkenini deneme klasörüne çevir.
+## Commands
+- Test: `cargo test` (real request to YouTube: `cargo test -- --ignored`)
+- Install or update: `install.ps1` with the app closed
+- Live inspection: start it with `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9334`. Point `LOCALAPPDATA` to a test folder to leave the real session alone.
 
-## Kurallar
-- `src/page.js` yalnızca oynatıcı olaylarını dinler. Sayfaya `MutationObserver` veya sürekli tarama eklenmez (kasma nedeni).
-- İki web görünümü aynı `BROWSER_ARGS` değerini kullanmalı, farklı olursa ikincisi açılmaz.
-- `ureq` + `native-tls` için `RootCerts::PlatformVerifier` şart, yoksa her HTTPS isteği sertifika hatası verir.
-- Claude masaüstü uygulamasından başlatılan süreçler AppData'nın özel kopyasını görebilir. Kurulum ve gerçek oturum Selman'ın terminalinden başlatılır.
+## Rules
+- `src/page.js` only listens to events. Never add a `MutationObserver` or polling to the page: they made the old app stutter.
+- Themes are CSS only. No `backdrop-filter`, blur or animations. Colours, fonts and corners live in `src/themes.css`; how the page uses them lives in `src/page.css`.
+- `Gündüz` (Daylight) is the hardest theme, because YouTube hard-codes white text in places. Check home, search, artist, playlist, menu and player pages in it after any theme change.
+- Both web views must use the same `BROWSER_ARGS`, otherwise the second one does not open.
+- `ureq` with `native-tls` needs `RootCerts::PlatformVerifier`, otherwise every HTTPS request fails with a certificate error.
+- Processes started from the Claude desktop app may see a private copy of AppData. Installing and using the real session are done from Selman's own terminal.
+- Everything on GitHub (README, releases, commits) is written in English. The app's interface is in Turkish.
 
-## Alt model veri güvenliği
-- **Seviye 1 (hiçbir alt modele verilmez):** `%LOCALAPPDATA%\ytm-rust` (Google oturum çerezleri), `.env*`, `CLAUDE.local.md`
-- **Seviye 2:** `src/`, `README.md`, bu dosya
-- **Seviye 3:** yalnızca anonim, yol ve proje adı içermeyen parçalar
+## Data safety for sub-models
+- **Level 1 (never shared with any sub-model):** `%LOCALAPPDATA%\ytm-rust` (Google session cookies), `.env*`, `CLAUDE.local.md`
+- **Level 2:** `src/`, `README.md`, this file
+- **Level 3:** only anonymous snippets without paths or project names
 
-## Yayın
-- Depo: `ahmetselmancloud/ytm-rust` (özel). Sürüm: `Cargo.toml` sürümünü artır, `v<sürüm>` etiketiyle `ytm-rust.exe` ekleyerek GitHub release aç.
+## Release
+- Repository: `ahmetselmancloud/ytm-rust` (private). Raise the version in `Cargo.toml`, then publish a GitHub release tagged `v<version>` with `ytm-rust.exe` attached.
 
-## Durum (2026-12-15)
-- Kuruldu, Google girişi çalışıyor. Temiz profilde kaydırma ölçümü: uzun takılmalar toplamı 2,2 sn -> 0,4 sn, en kötü donma 328 ms -> 185 ms (ortalamalar).
-- **Sonraki adım:** Selman'ın birkaç günlük kullanımından geri bildirim.
-- Eski uygulama kurulu kalacak: `youtubemusic-downloader` ona bağlı.
+## Status (2026-12-16)
+- 0.2.0: five themes next to the original look, picker on `Ctrl+T`.
+- Open: measure the old app against this one again (see Performance in `README.md`). Accept the "leave site?" dialog in the script, otherwise runs hang.
+- **Next step:** feedback from a few days of use.
+- The old app stays installed, because `youtubemusic-downloader` depends on it.

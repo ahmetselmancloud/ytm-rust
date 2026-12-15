@@ -1,0 +1,52 @@
+/* Theme tokens, shared by the YouTube Music page, the theme picker previews and the lyrics window. */
+[data-tm] {
+  --tm-bg: #111113; --tm-raised: #232227; --tm-bar: #212121;
+  --tm-text: #fff; --tm-muted: #aaa;
+  --tm-accent: #fff; --tm-on-accent: #111;
+  --tm-line: #ffffff24; --tm-hover: #ffffff1a;
+  --tm-radius: 8px; --tm-pill: 99px;
+  --tm-font: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --tm-display: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  --tm-scheme: dark;
+}
+[data-tm="kadife"] {
+  --tm-bg: #170c14; --tm-raised: #2b1723; --tm-bar: #351b2b;
+  --tm-text: #fcebf1; --tm-muted: #c79fb2;
+  --tm-accent: #ff85a2; --tm-on-accent: #2a0713;
+  --tm-line: #ffbed724; --tm-hover: #ffbed71a;
+  --tm-radius: 16px;
+  --tm-display: Constantia, Georgia, serif;
+}
+[data-tm="plak"] {
+  --tm-bg: #16110c; --tm-raised: #281e14; --tm-bar: #2f2418;
+  --tm-text: #f8ebd8; --tm-muted: #bda689;
+  --tm-accent: #f2a93b; --tm-on-accent: #241503;
+  --tm-line: #f2c98424; --tm-hover: #f2c9841a;
+  --tm-radius: 6px; --tm-pill: 6px;
+  --tm-font: Bahnschrift, "Segoe UI", sans-serif;
+  --tm-display: Bahnschrift, "Segoe UI", sans-serif;
+}
+[data-tm="kutup"] {
+  --tm-bg: #08131f; --tm-raised: #0f2234; --tm-bar: #0b1b2b;
+  --tm-text: #e8f4ff; --tm-muted: #94b4ce;
+  --tm-accent: #7fd4ff; --tm-on-accent: #04202f;
+  --tm-line: #7fd4ff40; --tm-hover: #7fd4ff1a;
+  --tm-radius: 4px; --tm-pill: 4px;
+}
+[data-tm="konsol"] {
+  --tm-bg: #0c0f0c; --tm-raised: #161c16; --tm-bar: #121712;
+  --tm-text: #d6f5d2; --tm-muted: #86ab81;
+  --tm-accent: #6be675; --tm-on-accent: #062009;
+  --tm-line: #6be67533; --tm-hover: #6be6751a;
+  --tm-radius: 0px; --tm-pill: 0px;
+  --tm-font: "Cascadia Mono", Consolas, monospace;
+  --tm-display: "Cascadia Mono", Consolas, monospace;
+}
+[data-tm="gunduz"] {
+  --tm-bg: #f2f5f8; --tm-raised: #fff; --tm-bar: #fff;
+  --tm-text: #16202c; --tm-muted: #556274;
+  --tm-accent: #c81e45; --tm-on-accent: #fff;
+  --tm-line: #16202c26; --tm-hover: #16202c14;
+  --tm-radius: 12px;
+  --tm-scheme: light;
+}

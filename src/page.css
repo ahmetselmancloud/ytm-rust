@@ -1,0 +1,179 @@
+/* Maps the theme tokens onto YouTube Music's own variables. Switched on only while a theme is active.
+   No blur, filters or animations, and no ancestors in front of broad selectors: they cost scrolling speed. */
+:root {
+  color-scheme: var(--tm-scheme);
+  scrollbar-color: var(--tm-muted) transparent !important;
+
+  --ytmusic-background: var(--tm-bg) !important;
+  --ytmusic-general-background-a: var(--tm-raised) !important;
+  --ytmusic-general-background-c: var(--tm-bg) !important;
+  --ytmusic-detail-header: var(--tm-bg) !important;
+  --ytmusic-nav-bar: var(--tm-bg) !important;
+  --ytmusic-tabs-stuck-background: var(--tm-bg) !important;
+  --ytmusic-player-page-background: var(--tm-bg) !important;
+  --ytmusic-player-background: var(--tm-raised) !important;
+  --ytmusic-player-bar-background: var(--tm-bar) !important;
+  --ytmusic-brand-background-solid: var(--tm-raised) !important;
+  --ytmusic-search-background: var(--tm-raised) !important;
+  --ytmusic-search-bar-background: var(--tm-hover) !important;
+  --ytmusic-menu-popup-background: var(--tm-raised) !important;
+  --ytmusic-dialog-background-color: var(--tm-raised) !important;
+  --ytmusic-dropdown-background: var(--tm-raised) !important;
+  --ytmusic-dropdown-item-hover-background: var(--tm-hover) !important;
+  --ytmusic-alert-with-actions-background: var(--tm-raised) !important;
+  --ytmusic-footer-background: var(--tm-raised) !important;
+  --ytmusic-multiselect-form-footer-background: var(--tm-raised) !important;
+  --ytmusic-av-toggle-background: var(--tm-raised) !important;
+  --ytmusic-horizontal-action-card-background: var(--tm-raised) !important;
+  --paper-dialog-background-color: var(--tm-raised) !important;
+  --paper-listbox-background-color: var(--tm-raised) !important;
+  --paper-menu-background-color: var(--tm-raised) !important;
+
+  --ytmusic-text-primary: var(--tm-text) !important;
+  --ytmusic-text-secondary: var(--tm-muted) !important;
+  --ytmusic-text-primary-inverse: var(--tm-on-accent) !important;
+  --ytmusic-alert-with-actions-header-text: var(--tm-text) !important;
+  --ytmusic-inactive-tab: var(--tm-muted) !important;
+  --ytmusic-player-page-tab-text-color: var(--tm-muted) !important;
+  --ytmusic-av-toggle-inactive-text-color: var(--tm-muted) !important;
+  --ytmusic-search-box-text-secondary: var(--tm-muted) !important;
+  --ytmusic-search-suggestion-text-secondary: var(--tm-muted) !important;
+  --ytmusic-search-suggestion-icon-color: var(--tm-muted) !important;
+  --ytmusic-guide-signin-promo-text-secondary: var(--tm-muted) !important;
+  --ytmusic-card-shelf-renderer-subtitle-badge-color: var(--tm-muted) !important;
+  --ytmusic-two-column-browse-results-description-color: var(--tm-muted) !important;
+  --ytmusic-inline-badge-color: var(--tm-muted) !important;
+  --ytmusic-icon-inactive: var(--tm-muted) !important;
+  --ytmusic-wordmark-text: var(--tm-text) !important;
+  --ytmusic-display-2_-_color: var(--tm-text) !important;
+  --ytmusic-display-2_-_--yt-endpoint-color: var(--tm-text) !important;
+  --ytmusic-display-2_-_--yt-endpoint-hover-color: var(--tm-text) !important;
+  --ytmusic-display-2_-_--yt-endpoint-visited-color: var(--tm-text) !important;
+  --yt-endpoint-hover-color: var(--tm-text) !important;
+
+  --ytmusic-divider: var(--tm-line) !important;
+  --ytmusic-guide-divider: var(--tm-line) !important;
+  --ytmusic-search-border: var(--tm-line) !important;
+  --ytmusic-chip-border-color: var(--tm-line) !important;
+  --ytmusic-dropdown-border-color: var(--tm-line) !important;
+  --ytmusic-outline-button-border-color: var(--tm-muted) !important;
+  --ytmusic-shelf-bottom-button-border-color: var(--tm-muted) !important;
+  --ytmusic-immersive-carousel-button-border: var(--tm-line) !important;
+  --ytmusic-navigation-button-outline-color: var(--tm-line) !important;
+  --ytmusic-carousel-shelf-button-disabled: var(--tm-line) !important;
+
+  --ytmusic-guide-hover: var(--tm-hover) !important;
+  --ytmusic-ten-percent-layer: var(--tm-hover) !important;
+  --ytmusic-badge-chip-background: var(--tm-hover) !important;
+  --ytmusic-explore-chip-background: var(--tm-hover) !important;
+  --ytmusic-menu-item-focus-background-color: var(--tm-hover) !important;
+  --ytmusic-menu-renderer-button-hover-background: var(--tm-hover) !important;
+  --ytmusic-search-suggestion-focus-active-background: var(--tm-hover) !important;
+  --ytmusic-card-shelf-renderer-undercards-background: var(--tm-hover) !important;
+
+  --ytmusic-inverted-background: var(--tm-accent) !important;
+  --ytmusic-play-pause-button-background: var(--tm-accent) !important;
+  --ytmusic-responsive-header-primary-button-background: var(--tm-accent) !important;
+  --ytmusic-toggle-button-chip-active-background: var(--tm-accent) !important;
+  --ytmusic-card-shelf-renderer-filled-button-label-color: var(--tm-on-accent) !important;
+  --ytmusic-call-to-action: var(--tm-accent) !important;
+  --ytmusic-themed-blue: var(--tm-accent) !important;
+  --ytmusic-focus-active: var(--tm-accent) !important;
+  --ytmusic-guide-entry-focus-border: var(--tm-accent) !important;
+  --ytmusic-playback-progress-color: var(--tm-accent) !important;
+  --ytmusic-display-text-font-family: var(--tm-display) !important;
+
+  --ytmusic-overlay-text-secondary: var(--tm-muted) !important;
+  --paper-toggle-button-checked-bar-color: var(--tm-accent) !important;
+  --paper-toggle-button-checked-button-color: var(--tm-accent) !important;
+
+  /* Shared YouTube tokens behind hashed names: text, text on light buttons, 10% layer, outline, muted text,
+     links, filled buttons, raised surface, page, menu.
+     shortcut: if YouTube renames these, buttons and icons fall back to white; read the new names from the page then. */
+  --tffc2fd3a644f6275: var(--tm-text) !important;
+  --t6216186c28b3834b: var(--tm-bg) !important;
+  --t7f4f2c6d54836ce0: var(--tm-hover) !important;
+  --tf3fc855af2285f5f: var(--tm-line) !important;
+  --t4a6da19e16bf221a: var(--tm-muted) !important;
+  --t2d807bb79e75606d: var(--tm-accent) !important;
+  --t1405e70a39276293: var(--tm-accent) !important;
+  --t518e925f61bdcb91: var(--tm-raised) !important;
+  --t3e41d7b17b187f69: var(--tm-bg) !important;
+  --t08a7c6c176cbc5c2: var(--tm-raised) !important;
+}
+
+body { background-color: var(--tm-bg) !important; }
+* { font-family: var(--tm-font) !important; }
+:is(h1, h2, h1 yt-formatted-string, h2 yt-formatted-string, .title.ytmusic-carousel-shelf-basic-header-renderer, .content-info-wrapper .title) { font-family: var(--tm-display) !important; }
+
+/* The artwork behind page tops fades to black, which only suits dark themes */
+ytmusic-browse-response .background-gradient {
+  background-image: linear-gradient(color-mix(in srgb, var(--tm-bg) 60%, transparent), var(--tm-bg)) !important;
+}
+html[data-tm="gunduz"] ytmusic-browse-response #background { display: none !important; }
+html[data-tm="gunduz"] ytmusic-browse-response .background-gradient { background-image: none !important; }
+html[data-tm="gunduz"] ytmusic-immersive-header-renderer .content-container-wrapper { background-color: color-mix(in srgb, var(--tm-bg) 60%, transparent) !important; }
+/* The wordmark in the logo is white: keep the red icon and paint the word in the text colour */
+html[data-tm="gunduz"] ytmusic-logo { position: relative; }
+html[data-tm="gunduz"] ytmusic-logo img { clip-path: inset(0 64% 0 0); }
+html[data-tm="gunduz"] ytmusic-logo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--tm-text); clip-path: inset(0 0 0 37%);
+  mask: url("//music.youtube.com/img/on_platform_logo_dark.svg") 0 0 / 100% 100%;
+}
+
+/* The top search result also sits on blurred artwork that fades to black */
+ytmusic-card-shelf-renderer { background: var(--tm-raised) !important; }
+ytmusic-card-shelf-renderer .immersive-background { display: none !important; }
+
+/* Shape */
+:is(
+  ytmusic-two-row-item-renderer .image,
+  ytmusic-player-page ytmusic-player,
+  ytmusic-search-box .search-box,
+  ytmusic-card-shelf-renderer,
+  tp-yt-paper-dialog,
+  tp-yt-paper-listbox,
+  ytmusic-guide-entry-renderer tp-yt-paper-item
+) { border-radius: var(--tm-radius) !important; }
+:is(
+  ytmusic-responsive-list-item-renderer .thumbnail,
+  ytmusic-player-queue-item .thumbnail,
+  ytmusic-player-bar img.image
+) { border-radius: min(var(--tm-radius), 8px) !important; }
+:is(
+  ytmusic-chip-cloud-chip-renderer a,
+  .app-bar-button,
+  .ytSpecButtonShapeNextHost
+) { border-radius: var(--tm-pill) !important; }
+
+/* Accents */
+ytmusic-player-queue-item[selected] { background: var(--tm-hover) !important; }
+ytmusic-guide-entry-renderer[active] :is(yt-formatted-string, yt-icon) { color: var(--tm-accent) !important; }
+ytmusic-player-bar #progress-bar {
+  --paper-slider-active-color: var(--tm-accent) !important;
+  --paper-slider-knob-color: var(--tm-accent) !important;
+  --paper-slider-knob-start-color: var(--tm-accent) !important;
+  --paper-slider-knob-start-border-color: var(--tm-accent) !important;
+}
+.app-bar-button { background: var(--tm-accent) !important; color: var(--tm-on-accent) !important; }
+
+/* The rounded themes let the player bar float. The page leaves room for the bar and the gap under it. */
+html:is([data-tm="kadife"], [data-tm="gunduz"]) :is(ytmusic-app, ytmusic-app-layout) { --ytmusic-player-bar-height: 82px !important; }
+html:is([data-tm="kadife"], [data-tm="gunduz"]) ytmusic-app-layout:not([player-fullscreened]) > ytmusic-player-bar {
+  width: auto !important; height: 72px !important; left: 12px !important; right: 12px !important; bottom: 10px !important;
+  border-radius: 20px; box-shadow: 0 0 0 1px var(--tm-line), 0 6px 20px #0000004d;
+}
+/* Ends the progress line where the rounded corners start */
+html:is([data-tm="kadife"], [data-tm="gunduz"]) ytmusic-app-layout:not([player-fullscreened]) > ytmusic-player-bar #progress-bar {
+  left: 4px !important; width: calc(100% - 40px) !important;
+}
+html:is([data-tm="kadife"], [data-tm="gunduz"]) #player-bar-background { visibility: hidden !important; }
+
+/* In full screen the player bar lies on the artwork, so the light theme needs light text there */
+html[data-tm="gunduz"] ytmusic-app-layout[player-fullscreened] > ytmusic-player-bar {
+  --ytmusic-text-primary: #fff !important; --tffc2fd3a644f6275: #fff !important;
+  --ytmusic-text-secondary: #ffffffb3 !important; --ytmusic-overlay-text-secondary: #ffffffb3 !important;
+  --ytmusic-icon-inactive: #ffffffb3 !important; --t4a6da19e16bf221a: #ffffffb3 !important;
+  color: #ffffffb3 !important;
+}
+ytmusic-app-layout[player-fullscreened] ytmusic-player-page ytmusic-player { border-radius: 0 !important; }

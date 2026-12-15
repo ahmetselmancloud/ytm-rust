@@ -1,0 +1,16 @@
+/* Theme picker */
+#tm-picker {
+  position: fixed; inset: 60px 16px auto auto; width: 372px; padding: 16px; border: 1px solid var(--tm-line);
+  border-radius: 16px; background: var(--tm-raised); color: var(--tm-text); font-family: var(--tm-font);
+  color-scheme: var(--tm-scheme); box-shadow: 0 12px 40px #00000080;
+}
+#tm-picker h2 { margin: 0 0 12px; font: 600 15px var(--tm-font); }
+#tm-picker div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#tm-picker button {
+  display: grid; align-content: space-between; height: 84px; padding: 10px; border: 1px solid var(--tm-line);
+  border-radius: var(--tm-radius); background: linear-gradient(var(--tm-bg) 68%, var(--tm-bar) 68%);
+  color: var(--tm-text); font: 600 14px var(--tm-display); font-family: var(--tm-display) !important; text-align: left; cursor: pointer;
+}
+#tm-picker button::after { content: ""; width: 60%; height: 4px; margin-bottom: 4px; border-radius: var(--tm-pill); background: var(--tm-accent); }
+#tm-picker button:focus-visible { outline: 2px solid var(--tm-accent); outline-offset: 2px; }
+#tm-picker button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--tm-raised), 0 0 0 4px var(--tm-accent); }

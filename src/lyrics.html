@@ -1,30 +1,31 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-tm="">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Şarkı sözleri</title>
 <style>
-  :root { color-scheme: dark; --size: 24px; }
+  /*themes.css*/
+  :root { color-scheme: var(--tm-scheme); --size: 24px; --soft: color-mix(in srgb, var(--tm-text) 65%, transparent); }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
     display: flex; flex-direction: column; overflow: hidden; user-select: none;
-    background: radial-gradient(120% 70% at 0 0, #232227, #111113 70%);
-    color: #fff; font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+    background: radial-gradient(120% 70% at 0 0, var(--tm-raised), var(--tm-bg) 70%);
+    color: var(--tm-text); font-family: var(--tm-font);
   }
   header { display: flex; align-items: center; gap: 4px; padding: 12px 12px 8px 24px; }
   #track { flex: 1; min-width: 0; }
   #track div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   #title { font-size: 14px; font-weight: 600; }
-  #artist { font-size: 12px; color: #ffffffa6; }
+  #artist { font-size: 12px; color: var(--soft); }
   header button {
-    min-width: 32px; height: 32px; padding: 0 8px; border: 0; border-radius: 8px;
-    background: none; color: #ffffffa6; font: 600 13px "Segoe UI", sans-serif; cursor: pointer;
+    min-width: 32px; height: 32px; padding: 0 8px; border: 0; border-radius: min(var(--tm-radius), 8px);
+    background: none; color: var(--soft); font: 600 13px var(--tm-font); cursor: pointer;
   }
-  header button:hover { background: #ffffff1a; color: #fff; }
-  header button[aria-pressed=true] { background: #fff; color: #111; }
-  button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  header button:hover { background: var(--tm-hover); color: var(--tm-text); }
+  header button[aria-pressed=true] { background: var(--tm-accent); color: var(--tm-on-accent); }
+  button:focus-visible { outline: 2px solid var(--tm-accent); outline-offset: 1px; }
 
   main {
     flex: 1; overflow-y: auto; scrollbar-width: none; padding: 0 24px;
@@ -32,18 +33,18 @@
   }
   .line {
     display: block; width: 100%; padding: .32em 0; border: 0; background: none; text-align: left; cursor: pointer;
-    font: 700 var(--size)/1.28 "Segoe UI Variable Display", "Segoe UI", sans-serif;
-    color: #ffffff73; transition: color .25s; overflow-wrap: anywhere;
+    font: 700 var(--size)/1.28 var(--tm-display);
+    color: color-mix(in srgb, var(--tm-text) 45%, transparent); transition: color .25s; overflow-wrap: anywhere;
   }
-  .line:hover { color: #ffffffb3; }
-  .line.active { color: #ffffff99; }
-  .line.active .sung { color: #fff; }
+  .line:hover { color: color-mix(in srgb, var(--tm-text) 70%, transparent); }
+  .line.active { color: color-mix(in srgb, var(--tm-text) 60%, transparent); }
+  .line.active .sung { color: var(--tm-accent); }
   .line span { transition: color .18s; }
   /* Lets the first and the last line reach the middle */
   .synced::before, .synced::after { content: ""; display: block; height: 42vh; }
-  .plain { padding: 6vh 0 12vh; white-space: pre-wrap; font-size: calc(var(--size) * .8); line-height: 1.6; color: #ffffffd9; user-select: text; }
-  .message { display: grid; place-content: center; justify-items: center; gap: 16px; height: 100%; color: #ffffffa6; font-size: 15px; text-align: center; }
-  .message button { padding: 8px 18px; border: 0; border-radius: 99px; background: #fff; color: #111; font: 600 14px "Segoe UI", sans-serif; cursor: pointer; }
+  .plain { padding: 6vh 0 12vh; white-space: pre-wrap; font-size: calc(var(--size) * .8); line-height: 1.6; color: color-mix(in srgb, var(--tm-text) 85%, transparent); user-select: text; }
+  .message { display: grid; place-content: center; justify-items: center; gap: 16px; height: 100%; color: var(--soft); font-size: 15px; text-align: center; }
+  .message button { padding: 8px 18px; border: 0; border-radius: var(--tm-pill); background: var(--tm-accent); color: var(--tm-on-accent); font: 600 14px var(--tm-font); cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -68,7 +69,8 @@
   let userScrolledAt = -Infinity;
 
   // Called by the app ------------------------------------------------------
-  window.setOptions = ({ font, pinned }) => {
+  window.setOptions = ({ font, pinned, theme }) => {
+    document.documentElement.dataset.tm = theme;
     document.documentElement.style.setProperty("--size", font + "px");
     $("pin").setAttribute("aria-pressed", pinned);
     centre("auto");
