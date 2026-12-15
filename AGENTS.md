@@ -23,7 +23,7 @@
 - **Level 3:** only anonymous snippets without paths or project names
 
 ## Release
-- Repository: `ahmetselmancloud/ytm-rust` (private). Raise the version in `Cargo.toml`, then publish a GitHub release tagged `v<version>` with `ytm-rust.exe` attached.
+- Repository: `ahmetselmancloud/ytm-rust` (public). Raise the version in `Cargo.toml`, then publish a GitHub release tagged `v<version>` with `ytm-rust.exe` attached.
 
 ## Status (2026-12-16)
 - 0.2.0: five themes next to the original look, picker on `Ctrl+T`.
