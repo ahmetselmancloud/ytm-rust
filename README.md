@@ -11,7 +11,7 @@ YouTube Music has no official desktop app. The Electron app I used stuttered whi
 ## Features
 
 - **Opens on the right screen.** It remembers its size and position. If that monitor is gone, the window moves to one you can see.
-- **Six looks.** The original YouTube Music design and five themes, each with its own colours, font and corner shapes. The lyrics window and the Windows 11 title bar follow the theme.
+- **Six looks.** The original YouTube Music design and five themes, each with its own colours, font and corner shapes. The lyrics window, the mini player and the Windows 11 title bar follow the theme.
 - **Synced lyrics.** A separate window follows the song line by line. Click a line to jump to it.
 - **Lyrics window settings.** Text size, "always on top" and the window position are remembered.
 - **Mini player.** A small window that stays on top, with the cover, the song, its position and the main buttons.
@@ -24,6 +24,8 @@ YouTube Music has no official desktop app. The Electron app I used stuttered whi
 - **Stays focused.** Links that leave YouTube Music or the Google sign-in pages open in your normal browser.
 
 The app is in English and can be switched to Turkish in the settings. YouTube Music itself uses the language of your account.
+
+<img src="docs/settings.png" alt="The settings panel next to the mini player in all six themes" width="720">
 
 ## Themes
 
@@ -136,7 +138,8 @@ cargo test
 - YouTube only provides the time of each line. The word highlighting is an estimate based on word length.
 - Lyrics come from undocumented YouTube addresses. If YouTube changes them, lyrics need an update.
 - Themes depend on the current YouTube Music page. If YouTube redesigns it, parts of a theme may stop applying until they are updated. The original look is not affected.
-- There is no tray icon and no Discord or Last.fm support.
+- Right after the start, the media keys on the keyboard cannot start the reopened song. Start it once in the app or with `Ctrl+Alt+P`.
+- There is no Discord or Last.fm support.
 
 ## License
 

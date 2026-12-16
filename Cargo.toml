@@ -2,7 +2,7 @@
 name = "ytm-rust"
 version = "0.4.0"
 edition = "2024"
-description = "Lightweight YouTube Music desktop app for Windows with synced lyrics and themes"
+description = "Lightweight YouTube Music desktop app for Windows with synced lyrics, a mini player and themes"
 license = "GPL-3.0-only"
 repository = "https://github.com/ahmetselmancloud/ytm-rust"
 
