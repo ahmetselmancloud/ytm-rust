@@ -1,6 +1,6 @@
 # ytm-rust
 
-A lightweight YouTube Music desktop app for Windows. It is written in Rust and uses the web engine that comes with Windows (WebView2) instead of Electron, so the whole app is a single 1.4 MB file.
+A lightweight YouTube Music desktop app for Windows. It is written in Rust and uses the web engine that comes with Windows (WebView2) instead of Electron, so the whole app is a single 1.6 MB file.
 
 ![The home page in all six looks: Original, Velvet, Vinyl, Polar, Console and Daylight](docs/themes.jpg)
 
@@ -14,16 +14,22 @@ YouTube Music has no official desktop app. The Electron app I used stuttered whi
 - **Six looks.** The original YouTube Music design and five themes, each with its own colours, font and corner shapes. The lyrics window and the Windows 11 title bar follow the theme.
 - **Synced lyrics.** A separate window follows the song line by line. Click a line to jump to it.
 - **Lyrics window settings.** Text size, "always on top" and the window position are remembered.
+- **Mini player.** A small window that stays on top, with the cover, the song, its position and the main buttons.
+- **Continues where you left off.** It opens with your last song at the same second, paused.
+- **Keeps playing when closed** (optional). The window closes, the music goes on and an icon next to the clock brings it back.
+- **Sleep timer.** Stops after 15 to 90 minutes or at the end of the song.
+- **Shortcuts that work everywhere** (optional). Change, pause or like a song and set the volume from any program.
+- **Updates itself.** When a new version is out, the settings show a button that installs it.
 - **Fits into Windows.** It shows up in the media controls, supports full screen and runs only one copy at a time.
 - **Stays focused.** Links that leave YouTube Music or the Google sign-in pages open in your normal browser.
 
-The app's own buttons and messages are in Turkish for now. YouTube Music itself uses the language of your account.
+The app is in English and can be switched to Turkish in the settings. YouTube Music itself uses the language of your account.
 
 ## Themes
 
-Click the palette button at the top right, or press `Ctrl+T`.
+Open the settings with the sliders button at the top right, or press `Ctrl+T`.
 
-| Theme | In the app | Look |
+| Theme | In Turkish | Look |
 |---|---|---|
 | Original | Orijinal | YouTube Music as it is |
 | Velvet | Kadife | Burgundy and rose, serif headings, floating player bar |
@@ -58,12 +64,20 @@ The script builds the app, installs it to `%USERPROFILE%\.cargo\bin` and adds **
 
 | Action | How |
 |---|---|
-| Choose a theme | Palette button at the top right, or `Ctrl+T` |
+| Open the settings | Sliders button at the top right, or `Ctrl+T` |
 | Open or close the lyrics window | Lyrics button in the player bar, or `Ctrl+L` |
 | Jump to a line of the song | Click the line in the lyrics window |
 | Change the lyrics text size | `A−` / `A+` in the lyrics window |
-| Keep the lyrics window on top | **Üstte tut** in the lyrics window |
+| Keep the lyrics window on top | **On top** in the lyrics window |
+| Open or close the mini player | Mini player button in the player bar, or `Ctrl+M` |
+| Move the mini player | Drag it anywhere except its buttons |
+| Pause or play from any program | `Ctrl+Alt+P` |
+| Previous or next song from any program | `Ctrl+Alt+←` / `Ctrl+Alt+→` |
+| Change the volume from any program | `Ctrl+Alt+Page Up` / `Ctrl+Alt+Page Down` |
+| Like the song from any program | `Ctrl+Alt+L` |
 | Bring back a window that is off screen | Start the app again |
+
+The shortcuts for any program are off until you switch them on in the settings.
 
 ## Performance
 
@@ -95,15 +109,19 @@ Themes add little. On 16 December, averages of 4 runs each, taken in turns:
 | `src/main.rs` | Windows, messages between them, and which addresses open inside the app |
 | `src/placement.rs` | Saves the window position and fits it to a visible screen |
 | `src/lyrics.rs` | Fetches lyrics from YouTube, parses them and caches them for 7 days |
-| `src/page.js` | The only script added to YouTube Music: player events, the two buttons and the theme picker |
+| `src/page.js` | The only script added to YouTube Music: player events, the buttons and the settings panel |
 | `src/themes.css` | Colours, fonts and corners of each theme |
 | `src/page.css` | Applies a theme to the YouTube Music page |
-| `src/picker.css` | The theme picker |
+| `src/settings.css` | The settings panel |
+| `src/downloader.rs` | Starts an optional, separately installed downloader (`ytm-downloader.cmd` next to the program) and passes messages between it and the page |
 | `src/lyrics.html` | The lyrics window |
+| `src/mini.html` | The mini player |
+| `src/events.rs` | The icon next to the clock and the shortcuts that work everywhere |
+| `src/update.rs` | Installs new versions from the GitHub releases and starts the app with Windows |
 
 To add a theme, add a block to `src/themes.css` and its name to `THEMES` in `src/page.js`.
 
-Your session, lyrics and window positions stay on your computer, in `%LOCALAPPDATA%\ytm-rust`.
+Your session, lyrics, settings and last song stay on your computer, in `%LOCALAPPDATA%\ytm-rust`. At every start the app asks GitHub for the latest version number; it sends nothing about you.
 
 ## Development
 

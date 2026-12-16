@@ -1,0 +1,49 @@
+/* Settings panel */
+#tm-settings {
+  position: fixed; inset: 60px 16px auto auto; width: 372px; max-height: calc(100vh - 160px); padding: 0; overflow-y: auto;
+  border: 1px solid var(--tm-line); border-radius: 16px; background: var(--tm-raised); color: var(--tm-text);
+  font: 400 14px/1.4 var(--tm-font); color-scheme: var(--tm-scheme); box-shadow: 0 12px 40px #00000080;
+}
+#tm-settings section { padding: 16px; }
+#tm-settings section + section { border-top: 1px solid var(--tm-line); }
+#tm-settings h2 { margin: 0 0 12px; font: 600 15px var(--tm-font); }
+#tm-settings .tm-themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#tm-settings .tm-themes button {
+  display: grid; align-content: space-between; height: 66px; padding: 8px 10px; border: 1px solid var(--tm-line);
+  border-radius: var(--tm-radius); background: linear-gradient(var(--tm-bg) 68%, var(--tm-bar) 68%);
+  color: var(--tm-text); font: 600 14px var(--tm-display); font-family: var(--tm-display) !important; text-align: left; cursor: pointer;
+}
+#tm-settings .tm-themes button::after { content: ""; width: 60%; height: 4px; margin-bottom: 4px; border-radius: var(--tm-pill); background: var(--tm-accent); }
+#tm-settings .tm-themes button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--tm-raised), 0 0 0 4px var(--tm-accent); }
+#tm-settings :is(button, input, select, a):focus-visible { outline: 2px solid var(--tm-accent); outline-offset: 2px; }
+#tm-settings :is(label, .tm-row) { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; padding: 8px 0; }
+#tm-settings label { cursor: pointer; }
+#tm-settings [hidden] { display: none; }
+#tm-settings section:not(:first-child) { padding: 8px 16px; }
+#tm-settings strong { display: block; font-weight: 600; }
+#tm-settings select {
+  flex: none; height: 32px; padding: 0 8px; border: 1px solid var(--tm-line); border-radius: min(var(--tm-radius), 8px);
+  background: var(--tm-bg); color: var(--tm-text); font: 400 13px var(--tm-font); cursor: pointer;
+}
+#tm-settings .tm-step { display: flex; align-items: center; gap: 4px; }
+#tm-settings .tm-step output { width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+#tm-settings .tm-step button {
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--tm-line); border-radius: min(var(--tm-radius), 8px);
+  background: var(--tm-bg); color: var(--tm-text); font: 600 16px var(--tm-font); cursor: pointer;
+}
+#tm-settings small { color: var(--tm-muted); font-size: 12.5px; }
+#tm-settings input {
+  appearance: none; flex: none; width: 40px; height: 24px; margin: 0; border: 1px solid var(--tm-muted); border-radius: 12px;
+  background: radial-gradient(circle at 11px 50%, var(--tm-muted) 7px, transparent 7.5px); cursor: pointer;
+}
+#tm-settings input:checked { border-color: var(--tm-accent); background: radial-gradient(circle at 27px 50%, var(--tm-on-accent) 7px, var(--tm-accent) 7.5px); }
+#tm-settings footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--tm-line); color: var(--tm-muted); font-size: 12.5px; }
+#tm-settings a { color: var(--tm-text); }
+#tm-settings footer button {
+  height: 30px; padding: 0 12px; border: 0; border-radius: var(--tm-pill);
+  background: var(--tm-accent); color: var(--tm-on-accent); font: 600 12.5px var(--tm-font); cursor: pointer;
+}
+#tm-settings footer button:disabled { opacity: .6; cursor: default; }
+/* A new version is available */
+.tm-news { position: relative; }
+.tm-news::after { content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #ff3b4e; }

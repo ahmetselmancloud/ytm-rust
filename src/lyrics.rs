@@ -75,18 +75,19 @@ fn fetch(track: &Track) -> Result<Lyrics, String> {
     Ok(find_synced_counterpart(track, &direct).unwrap_or(direct))
 }
 
+pub static AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
+    let tls = ureq::tls::TlsConfig::builder()
+        .provider(ureq::tls::TlsProvider::NativeTls)
+        .root_certs(ureq::tls::RootCerts::PlatformVerifier) // the Windows certificate store
+        .build();
+    ureq::Agent::config_builder()
+        .timeout_global(Some(Duration::from_secs(8)))
+        .tls_config(tls)
+        .build()
+        .into()
+});
+
 fn post(endpoint: &str, body: Value, header: (&str, &str)) -> Result<Value, String> {
-    static AGENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
-        let tls = ureq::tls::TlsConfig::builder()
-            .provider(ureq::tls::TlsProvider::NativeTls)
-            .root_certs(ureq::tls::RootCerts::PlatformVerifier) // the Windows certificate store
-            .build();
-        ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(8)))
-            .tls_config(tls)
-            .build()
-            .into()
-    });
     AGENT
         .post(format!("https://music.youtube.com/youtubei/v1/{endpoint}?prettyPrint=false"))
         .header(header.0, header.1)

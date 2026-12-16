@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-tm="">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Mini player</title>
+<style>
+  /*themes.css*/
+  :root { color-scheme: var(--tm-scheme); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; grid-template-columns: 92px 1fr; overflow: hidden; user-select: none; cursor: default;
+    background: var(--tm-raised); color: var(--tm-text); font-family: var(--tm-font);
+  }
+  #cover { width: 92px; height: 92px; object-fit: cover; background: var(--tm-bg); pointer-events: none; }
+  #cover:not([src]) { visibility: hidden; }
+  #side { display: grid; grid-template-rows: 1fr auto; min-width: 0; padding: 8px 8px 9px 14px; }
+  #top { display: flex; gap: 2px; min-width: 0; }
+  #track { flex: 1; min-width: 0; padding-top: 3px; }
+  #track div { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #title { font: 600 14px/1.3 var(--tm-display); }
+  #artist { color: var(--tm-muted); font-size: 12px; line-height: 1.35; }
+  button {
+    display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0;
+    border-radius: min(var(--tm-pill), 16px); background: none; color: var(--tm-text); cursor: pointer;
+  }
+  button:hover { background: var(--tm-hover); }
+  :is(button, input):focus-visible { outline: 2px solid var(--tm-accent); outline-offset: -2px; }
+  svg { width: 20px; height: 20px; fill: currentColor; pointer-events: none; }
+  #top button { width: 24px; height: 24px; color: var(--tm-muted); }
+  #top button:hover { color: var(--tm-text); }
+  #top svg, #like svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #top svg { width: 16px; height: 16px; }
+  #controls { display: flex; align-items: center; gap: 4px; margin-left: -8px; }
+  #toggle, #toggle:hover { background: var(--tm-accent); color: var(--tm-on-accent); }
+  #like { margin-left: auto; }
+  #like[aria-pressed=true] { color: var(--tm-accent); }
+  #like[aria-pressed=true] svg { fill: currentColor; }
+  body.playing .play, body:not(.playing) .pause { display: none; }
+  #seek {
+    appearance: none; position: fixed; inset: auto 0 0 92px; width: calc(100% - 92px); height: 9px; margin: 0; cursor: pointer;
+    background: linear-gradient(90deg, var(--tm-accent) var(--done, 0%), var(--tm-line) 0) bottom / 100% 3px no-repeat;
+  }
+  #seek:hover { background-size: 100% 6px; }
+  #seek::-webkit-slider-thumb { appearance: none; width: 1px; height: 9px; }
+</style>
+</head>
+<body>
+<img id="cover" alt="">
+<div id="side">
+  <div id="top">
+    <div id="track"><div id="title"></div><div id="artist"></div></div>
+    <button id="main"><svg viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-8 8"/></svg></button>
+    <button id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="controls">
+    <button data-action="previous" id="previous"><svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM19 5v14L9.5 12z"/></svg></button>
+    <button data-action="toggle" id="toggle"><svg viewBox="0 0 24 24"><path class="play" d="M8 5v14l11-7z"/><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+    <button data-action="next" id="next"><svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.5-7z"/></svg></button>
+    <button data-action="like" id="like" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20S4 15.2 4 9.4A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.4C20 15.2 12 20 12 20z"/></svg></button>
+  </div>
+</div>
+<input id="seek" type="range" min="0" max="1" step="any" value="0">
+<script>
+  const $ = id => document.getElementById(id);
+  const send = message => window.ipc.postMessage(JSON.stringify(message));
+  const draw = () => $("seek").style.setProperty("--done", ($("seek").value / $("seek").max) * 100 + "%");
+
+  const labels = {
+    main: ["Open YouTube Music", "YouTube Music'i aç"],
+    close: ["Close the mini player", "Mini oynatıcıyı kapat"],
+    previous: ["Previous song", "Önceki şarkı"],
+    toggle: ["Play or pause", "Oynat veya duraklat"],
+    next: ["Next song", "Sonraki şarkı"],
+    like: ["Like", "Beğen"],
+    seek: ["Position in the song", "Şarkıda konum"]
+  };
+
+  // Called by the app about every two seconds while a song plays
+  window.setNow = now => {
+    document.documentElement.dataset.tm = now.theme;
+    const language = now.language === "tr" ? 1 : 0;
+    document.documentElement.lang = now.language;
+    for (const id in labels) $(id).title = $(id).ariaLabel = labels[id][language];
+    $("title").textContent = now.title || ["Nothing is playing", "Çalan şarkı yok"][language];
+    if (!now.title) return;
+    $("artist").textContent = now.artist;
+    if (now.art && $("cover").src !== now.art) $("cover").src = now.art;
+    document.body.classList.toggle("playing", now.playing);
+    $("like").setAttribute("aria-pressed", now.liked);
+    if ($("seek").matches(":active")) return;
+    $("seek").max = now.duration || 1;
+    $("seek").value = now.position;
+    draw();
+  };
+
+  for (const button of document.querySelectorAll("[data-action]")) button.onclick = () => send({ kind: "do", action: button.dataset.action });
+  $("main").onclick = () => send({ kind: "main" });
+  $("close").onclick = () => send({ kind: "close" });
+  $("seek").oninput = draw;
+  $("seek").onchange = () => send({ kind: "seek", seconds: +$("seek").value });
+  document.onmousedown = event => event.button === 0 && !event.target.closest("button, input") && send({ kind: "drag" });
+  document.oncontextmenu = event => event.preventDefault();
+  send({ kind: "ready" });
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="tr" data-tm="">
+<html lang="en" data-tm="">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Şarkı sözleri</title>
+<title>Lyrics</title>
 <style>
   /*themes.css*/
   :root { color-scheme: var(--tm-scheme); --size: 24px; --soft: color-mix(in srgb, var(--tm-text) 65%, transparent); }
@@ -51,9 +51,9 @@
 <body>
 <header>
   <div id="track"><div id="title"></div><div id="artist"></div></div>
-  <button id="smaller" title="Yazıyı küçült" aria-label="Yazıyı küçült">A−</button>
-  <button id="bigger" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>
-  <button id="pin" title="Pencereyi hep üstte tut" aria-pressed="false">Üstte tut</button>
+  <button id="smaller">A−</button>
+  <button id="bigger">A+</button>
+  <button id="pin" aria-pressed="false"></button>
 </header>
 <main id="content" aria-live="off"></main>
 <script>
@@ -67,9 +67,19 @@
   let clock = { position: 0, at: 0, rate: 1, playing: false };
   let timer = 0;
   let userScrolledAt = -Infinity;
+  let turkish = false;
+  let shownMessage = ""; // which message stands in place of the lyrics
+  const say = (english, inTurkish) => (turkish ? inTurkish : english);
 
   // Called by the app ------------------------------------------------------
-  window.setOptions = ({ font, pinned, theme }) => {
+  window.setOptions = ({ font, pinned, theme, language }) => {
+    turkish = language === "tr";
+    document.documentElement.lang = language;
+    $("smaller").title = $("smaller").ariaLabel = say("Smaller text", "Yazıyı küçült");
+    $("bigger").title = $("bigger").ariaLabel = say("Larger text", "Yazıyı büyüt");
+    $("pin").title = say("Keep this window on top", "Pencereyi hep üstte tut");
+    $("pin").textContent = say("On top", "Üstte tut");
+    if (shownMessage) renderMessage(shownMessage);
     document.documentElement.dataset.tm = theme;
     document.documentElement.style.setProperty("--size", font + "px");
     $("pin").setAttribute("aria-pressed", pinned);
@@ -86,6 +96,7 @@
     active = -1;
     userScrolledAt = -Infinity;
     content.scrollTop = 0;
+    shownMessage = "";
     if (state.type === "synced") renderSynced(state.lines);
     else if (state.type === "plain") content.replaceChildren(el("div", "plain", state.text));
     else renderMessage(state.type);
@@ -99,11 +110,18 @@
 
   // Rendering --------------------------------------------------------------
   function renderMessage(type) {
-    const texts = { idle: "Bir şarkı çal, sözleri burada görünsün", loading: "Sözler aranıyor…", none: "Bu şarkının sözleri yok", ad: "Reklam çalıyor", error: "Sözlere ulaşılamadı" };
+    shownMessage = type;
+    const texts = {
+      idle: say("Play a song to see its lyrics here", "Bir şarkı çal, sözleri burada görünsün"),
+      loading: say("Looking for the lyrics…", "Sözler aranıyor…"),
+      none: say("This song has no lyrics", "Bu şarkının sözleri yok"),
+      ad: say("An advert is playing", "Reklam çalıyor"),
+      error: say("The lyrics could not be loaded", "Sözlere ulaşılamadı")
+    };
     const box = el("div", "message");
     box.append(el("div", "", texts[type]));
     if (type === "error") {
-      const retry = el("button", "", "Tekrar dene");
+      const retry = el("button", "", say("Try again", "Tekrar dene"));
       retry.onclick = () => send({ kind: "retry" });
       box.append(retry);
     }
